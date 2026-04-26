@@ -22,9 +22,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   Bell,
-  Sun,
-  Moon,
-  Monitor,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Input } from "@/components/ui/input"
@@ -33,7 +30,6 @@ import { logoutUser } from "@/lib/auth"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { Loader } from "@/components/loader"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -251,7 +247,6 @@ export function PersistentLayout({ children }: { children: React.ReactNode }) {
   const [companyName, setCompanyName] = useState("Company")
   const [currentPageTitle, setCurrentPageTitle] = useState("")
   const [animate, setAnimate] = useState(false)
-  const [loading, setLoading] = useState(true)
   const [currentLanguage, setCurrentLanguage] = useState(languages[0])
   const [isDesktop, setIsDesktop] = useState(true)
 
@@ -272,13 +267,7 @@ export function PersistentLayout({ children }: { children: React.ReactNode }) {
   const isAuthPage = pathname === "/login" || pathname === "/register"
   const isDashboardPath = !isAuthPage && pathname !== "/"
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 2000)
 
-    return () => clearTimeout(timer)
-  }, [])
 
   useEffect(() => {
     // Get user data from localStorage
@@ -339,27 +328,10 @@ export function PersistentLayout({ children }: { children: React.ReactNode }) {
   }
 
 
-  // Show loader while loading
-  if (loading) {
-    return <Loader />
-  }
+
 
   // Mobile restriction view
-  if (!isDesktop) {
-    return (
-      <div className="fixed inset-0 bg-white flex items-center justify-center p-6 z-[9999]">
-        <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10 flex flex-col items-center text-center max-w-[280px] animate-in fade-in zoom-in duration-500">
-          <div className="bg-primary/10 p-3 rounded-full mb-4">
-            <Monitor className="h-6 w-6 text-primary" />
-          </div>
-          <h2 className="text-lg font-bold text-primary mb-1 tracking-tight">Desktop Version Only</h2>
-          <p className="text-primary/80 font-medium text-xs leading-relaxed">
-            You need to open the app in desktop for the best experience.
-          </p>
-        </div>
-      </div>
-    )
-  }
+
 
   // If not a dashboard path, just render children
   if (!isDashboardPath) {
@@ -553,15 +525,7 @@ export function PersistentLayout({ children }: { children: React.ReactNode }) {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="cursor-default bg-[#f5f4f3] text-black/60 hover:text-primary hover:bg-primary/15 rounded-full transition-colors"
-            >
-              <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span className="sr-only">Toggle theme (Disabled)</span>
-            </Button>
+
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

@@ -26,7 +26,7 @@ const mockUsers: (User & { password: string })[] = [
   {
     id: "user-1",
     fullName: "Noureddine Elm",
-    email: "admin@luz.com",
+    email: "admin@orsyndic.com",
     password: "password123",
     role: "Admin",
     companyId: "company-1",

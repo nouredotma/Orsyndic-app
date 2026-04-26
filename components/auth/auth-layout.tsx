@@ -56,31 +56,24 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1545324418-f1adceca99ad?q=80&w=2070&auto=format&fit=crop')`,
+            backgroundImage: `url('https://images.unsplash.com/photo-1732194516739-9325055c35de?q=80&w=897&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')`,
           }}
         ></div>
 
         {/* Gradient Overlay (bottom to top) */}
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/40 to-black/20"></div>
 
-        {/* Luz Logo in Top Left with Animation */}
-        <div className="absolute top-8 left-8 z-10 logo-container">
-          <div className="ball"></div>
-          <h2 className="text-2xl font-bold text-white logo-text">Luz</h2>
-        </div>
-
         {/* Content - Centered in the left column */}
         <div className="absolute inset-0 flex items-center justify-center z-10">
           <div className="max-w-md text-center px-6">
-            <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl">Simplifiez votre entreprise</h1>
-            <p className="mt-4 text-lg text-white/80">Une plateforme. Contrôle complet.</p>
+            <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl font-goodly">Orsyndic</h1>
+            <p className="mt-4 text-lg text-white/80">Gestion de Syndic Simplifiée</p>
           </div>
         </div>
 
-        {/* Logo and "by Ouz" text at bottom left */}
+        {/* Logo and "by Noureddine" text at bottom left */}
         <div className="absolute bottom-6 left-6 z-10 flex items-center">
-          <img src="/logo.png" alt="Ouz Logo" className="h-8 w-auto" />
-          <span className="ml-2 text-sm font-medium text-white">by nordix</span>
+          <span className="text-sm font-medium text-white">by Noureddine</span>
         </div>
       </div>
 
@@ -98,59 +91,6 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
           {children}
         </div>
       </div>
-
-      {/* Add the animation styles */}
-      <style jsx>{`
-        .logo-container {
-          position: relative;
-          width: 200px;
-          height: 50px;
-        }
-
-        .ball {
-          position: absolute;
-          top: 4px;
-          left: 0;
-          height: 40px;
-          width: 40px;
-          background-color: #ff4500;
-          border-radius: 50%;
-          animation: ballmove 4s infinite alternate;
-          z-index: 1;
-          box-shadow: 0px 3px 15px rgba(0,0,0,0.3);
-        }
-
-        .logo-text {
-          position: absolute;
-          font-size: 2rem;
-          display: inline-block;
-          white-space: nowrap;
-          font-weight: bold;
-          overflow: hidden;
-          top: 0;
-          left: 0;
-          color: white;
-          animation: textreveal 4s infinite alternate;
-        }
-
-        @keyframes ballmove {
-          0%{transform: translate(0px, 3px) scale(0.1);}
-          10%{transform: translateX(0px) scale(0.5);}
-          40%{transform: translateX(55px) scale(0.5);}
-          60%{transform: translate(50px, 3px) scale(0.1);}
-          70%{transform: translate(50px, 3px) scale(0.15);}
-          80%{transform: translate(50px, 3px) scale(0.1);}
-          90%{transform: translate(50px, 3px) scale(0.15);}
-          100%{transform: translate(50px, 3px) scale(0.1);}
-        }
-
-        @keyframes textreveal {
-          0% {width: 0;}
-          10% {width: 0;}
-          40% {width: 100px;}
-          100% {width: 100px;}
-        }
-      `}</style>
     </div>
   )
 }

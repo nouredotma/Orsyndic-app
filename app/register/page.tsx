@@ -5,14 +5,14 @@ import { AuthLayout } from "@/components/auth/auth-layout"
 import { RegisterForm } from "@/components/auth/register-form"
 
 export const metadata: Metadata = {
-  title: "Register | Luz",
+  title: "Register | Orsyndic",
   description: "Create your admin account and company profile",
 }
 
 export default function RegisterPage() {
   return (
     <AuthLayout
-      title="Create your Luz account 👋"
+      title="Create your Orsyndic account 👋"
       subtitle="Register as an administrator to access your dashboard"
     >
       <RegisterForm />
