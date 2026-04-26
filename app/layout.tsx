@@ -10,8 +10,11 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Luz",
-  description: "By nordix",
+  title: "Orsyndic | Gestion de Syndic Simplifiée",
+  description: "SaaS - Property Co-ownership Management (Syndic)",
+  icons: {
+    icon: "/icon.jpeg",
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

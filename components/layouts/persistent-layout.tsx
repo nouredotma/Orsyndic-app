@@ -9,7 +9,6 @@ import {
   Box,
   CreditCard,
   FileText,
-  FolderOpen,
   Home,
   LogOut,
   Menu,
@@ -17,10 +16,8 @@ import {
   Receipt,
   Settings,
   Users,
-  Users2,
   X,
   Search,
-  ChevronDown,
   UserPlus,
   CheckCircle2,
   AlertTriangle,
@@ -28,10 +25,6 @@ import {
   Sun,
   Moon,
   Monitor,
-  ShoppingBag,
-  Truck,
-  Wallet,
-  BarChart3,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Input } from "@/components/ui/input"
@@ -122,65 +115,6 @@ const sidebarGroups: SidebarGroup[] = [
         icon: Receipt,
         path: "/credit-notes",
         description: "Credit note management",
-      },
-    ],
-  },
-  {
-    label: "Expenditure",
-    items: [
-      {
-        title: "Purchases",
-        icon: ShoppingBag,
-        path: "/purchases",
-        description: "Manage purchase records",
-      },
-      {
-        title: "Suppliers",
-        icon: Truck,
-        path: "/suppliers",
-        description: "Supplier contact management",
-      },
-      {
-        title: "Purchase Orders",
-        icon: FileText,
-        path: "/purchase-orders",
-        description: "Create and track purchase orders",
-      },
-      {
-        title: "Expenses",
-        icon: Wallet,
-        path: "/expenses",
-        description: "Track company expenses",
-      },
-      {
-        title: "Analytics",
-        icon: BarChart3,
-        path: "/analytics",
-        description: "Business performance and reports",
-      },
-    ],
-  },
-
-  {
-    label: "My Luz",
-    items: [
-      {
-        title: "Settings",
-        icon: Settings,
-        path: "/settings",
-        description: "Company info, PDF, taxes, language",
-      },
-      {
-        title: "Team Management",
-        icon: Users2,
-        path: "/users",
-        description: "Invite members; role-based permissions",
-      },
-      {
-        title: "My Space",
-        icon: FolderOpen,
-        path: "/my-space",
-        description: "Manage your personal space",
       },
     ],
   },
@@ -291,24 +225,6 @@ const UserProfileSection = ({
             <Link href="/settings" className="flex items-center gap-2.5 w-full">
               <Settings className="h-4.5 w-4.5 text-black/60" />
               <span className="text-sm font-medium">Settings</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            asChild
-            className="cursor-pointer hover:bg-black/5 focus:bg-black/5 rounded-lg py-2.5 transition-colors"
-          >
-            <Link href="/users" className="flex items-center gap-2.5 w-full">
-              <Users2 className="h-4.5 w-4.5 text-black/60" />
-              <span className="text-sm font-medium">Team Management</span>
-            </Link>
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            asChild
-            className="cursor-pointer hover:bg-black/5 focus:bg-black/5 rounded-lg py-2.5 transition-colors"
-          >
-            <Link href="/my-space" className="flex items-center gap-2.5 w-full">
-              <FolderOpen className="h-4.5 w-4.5 text-black/60" />
-              <span className="text-sm font-medium">My Space</span>
             </Link>
           </DropdownMenuItem>
           <div className="h-px bg-black/5 my-1.5" />
@@ -481,13 +397,6 @@ export function PersistentLayout({ children }: { children: React.ReactNode }) {
       {/* Grouped items */}
       {sidebarGroups.map((group) => (
         <div key={group.label} className="mb-2">
-          {/* Group label - hide when collapsed */}
-          {(!collapsed || isMobileSidebar) && (
-            <div className="px-3 mb-1">
-              <p className="text-xs font-medium text-neutral-400">{group.label}</p>
-            </div>
-          )}
-
           {/* Group items */}
           <div className="space-y-1">
             {group.items.map((item) => (

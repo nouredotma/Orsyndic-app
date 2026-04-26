@@ -56,7 +56,7 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('https://glassandglass.co.uk/wp-content/uploads/2023/09/Untitled-3.jpg')`,
+            backgroundImage: `url('https://images.unsplash.com/photo-1545324418-f1adceca99ad?q=80&w=2070&auto=format&fit=crop')`,
           }}
         ></div>
 
