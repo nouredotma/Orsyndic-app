@@ -69,6 +69,7 @@ export function RegisterForm() {
           placeholder="John Doe"
           autoComplete="name"
           required
+          className="rounded-sm bg-neutral-100 border-transparent focus:bg-white"
           value={formData.fullName}
           onChange={handleChange}
           disabled={isLoading}
@@ -84,6 +85,7 @@ export function RegisterForm() {
           placeholder="name@example.com"
           autoComplete="email"
           required
+          className="rounded-sm bg-neutral-100 border-transparent focus:bg-white"
           value={formData.email}
           onChange={handleChange}
           disabled={isLoading}
@@ -105,14 +107,14 @@ export function RegisterForm() {
             disabled={isLoading}
             spellCheck="false"
             autoCorrect="off"
-            className="pr-10"
+            className="pr-10 rounded-sm bg-neutral-100 border-transparent focus:bg-white"
           />
           {formData.password && (
             <Button
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent rounded-sm"
               onClick={() => setShowPassword(!showPassword)}
               disabled={isLoading}
               tabIndex={-1}
@@ -136,6 +138,7 @@ export function RegisterForm() {
           type="text"
           placeholder="Acme Inc."
           required
+          className="rounded-sm bg-neutral-100 border-transparent focus:bg-white"
           value={formData.companyName}
           onChange={handleChange}
           disabled={isLoading}
@@ -144,7 +147,7 @@ export function RegisterForm() {
 
       <Button
         type="submit"
-        className="w-full mt-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer hover:bg-primary"
+        className="w-full mt-2 rounded-sm cursor-pointer hover:bg-primary/90"
         disabled={isLoading}
       >
         {isLoading ? (

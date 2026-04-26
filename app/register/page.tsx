@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <AuthLayout
-      title="Create your Orsyndic account 👋"
+      title="Create your Orsyndic account"
       subtitle="Register as an administrator to access your dashboard"
     >
       <RegisterForm />
