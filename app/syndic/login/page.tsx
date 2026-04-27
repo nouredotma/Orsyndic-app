@@ -5,7 +5,9 @@ import type React from "react"
 import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import Image from "next/image"
-import { isAuthenticated } from "@/lib/auth"
+import Link from "next/link"
+import { Eye, EyeOff, Loader2 } from "lucide-react"
+import { isAuthenticated, loginUser } from "@/lib/auth"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,13 +15,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
-
-interface AuthLayoutProps {
-  children: React.ReactNode
-  title: string
-  subtitle: string
-}
 
 const languages = [
   {
@@ -39,26 +37,31 @@ const languages = [
   },
 ]
 
-export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
+export default function LoginPage() {
   const router = useRouter()
   const pathname = usePathname()
   const [currentLanguage, setCurrentLanguage] = useState(languages[1]) // Default to French
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  })
 
   useEffect(() => {
     // Check if user is already authenticated
     if (isAuthenticated()) {
       const userData = JSON.parse(localStorage.getItem("user") || "{}")
 
-      // Only redirect if we're not already trying to register
-      if (pathname !== "/register") {
-        // Redirect based on role
-        if (userData.role === "Admin") {
-          router.push("/dashboard")
-        } else if (userData.role === "Editor") {
-          router.push("/dashboard/editor")
-        } else if (userData.role === "Viewer") {
-          router.push("/dashboard/viewer")
-        }
+      // Redirect based on role
+      if (userData.role === "Admin") {
+        router.push("/syndic/dashboard")
+      } else if (userData.role === "Editor") {
+        router.push("/syndic/dashboard/editor")
+      } else if (userData.role === "Viewer") {
+        router.push("/syndic/dashboard/viewer")
       }
     }
   }, [router, pathname])
@@ -76,6 +79,34 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
       )
     }
     return text
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsLoading(true)
+    setError("")
+
+    try {
+      // Validate form
+      if (!formData.email || !formData.password) {
+        throw new Error("Email and password are required")
+      }
+
+      // Login user with mock API
+      await loginUser(formData.email, formData.password)
+
+      // Redirect to dashboard
+      router.push("/syndic/dashboard")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -175,10 +206,91 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
 
         <div className="w-full max-w-md space-y-6 py-4">
           <div className="space-y-2 text-center">
-            <h2 className="text-3xl font-bold tracking-tight">{renderTitle(title)}</h2>
-            <p className="text-neutral-500">{subtitle}</p>
+            <h2 className="text-3xl font-bold tracking-tight">{renderTitle("Welcome to Orsyndic 👋")}</h2>
+            <p className="text-neutral-500">Log in to your account to continue</p>
           </div>
-          {children}
+
+          <form onSubmit={handleSubmit} className="space-y-2">
+            {error && <div className="rounded-md bg-destructive/15 p-3 text-sm text-destructive">{error}</div>}
+
+            <div className="space-y-1">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="name@example.com"
+                autoComplete="email"
+                required
+                className="rounded-sm bg-neutral-100 border-transparent focus:bg-white"
+                value={formData.email}
+                onChange={handleChange}
+                disabled={isLoading}
+              />
+            </div>
+
+            <div className="space-y-1">
+              <Label htmlFor="password">Password</Label>
+              <div className="relative">
+                <Input
+                  id="password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                  required
+                  value={formData.password}
+                  onChange={handleChange}
+                  disabled={isLoading}
+                  spellCheck="false"
+                  autoCorrect="off"
+                  className="pr-10 rounded-sm bg-neutral-100 border-transparent focus:bg-white"
+                />
+                {formData.password && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent rounded-sm"
+                    onClick={() => setShowPassword(!showPassword)}
+                    disabled={isLoading}
+                    tabIndex={-1}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4 text-muted-foreground" />
+                    ) : (
+                      <Eye className="h-4 w-4 text-muted-foreground" />
+                    )}
+                    <span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>
+                  </Button>
+                )}
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full mt-2 rounded-sm cursor-pointer hover:bg-primary/90"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Logging in...
+                </>
+              ) : (
+                "Login"
+              )}
+            </Button>
+
+
+          </form>
+
+          <div className="mt-2 text-center text-sm">
+            Don&apos;t have an account?{" "}
+            <Link href="/syndic/register" className="font-medium text-primary underline underline-offset-4">
+              Register
+            </Link>
+          </div>
         </div>
       </div>
     </div>
